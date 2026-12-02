@@ -3,8 +3,8 @@ from openai import OpenAI
 from _agent_config import AgentConfig, Service
 from ollama import ChatResponse, chat
 import json
-from tools_schema import tool_schemas
-from tools import tools
+from src.agentlocal.tools.tools_schema import tool_schemas
+from src.agentlocal.tools.tools import tools
 from dotenv import load_dotenv
 import os
 

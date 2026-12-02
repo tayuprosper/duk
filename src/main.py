@@ -1,7 +1,7 @@
 
-from _agent_config import Service
+from src._agent_config import Service
 from prompts import SYSTEM
-from agent import Agent
+from src.agent import Agent
 
 agent = Agent(model_name="gemini-4-hydrogen", service=Service.GEMINI)  # Change to Service.GROQ for Groq or Service.LOCAL for local Ollama model
 
