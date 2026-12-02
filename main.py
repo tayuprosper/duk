@@ -1,9 +1,7 @@
+from src.agent import Agent, Service
+from src.prompts import SYSTEM
 
-from src._agent_config import Service
-from prompts import SYSTEM
-from src.agent import Agent
-
-agent = Agent(model_name="gemini-4-hydrogen", service=Service.GEMINI)  # Change to Service.GROQ for Groq or Service.LOCAL for local Ollama model
+agent = Agent(model_name="openai/gpt-oss-120b", service=Service.GROQ)  # Change to Service.GROQ for Groq or Service.LOCAL for local Ollama model
 
 if __name__ == "__main__":
     messages = [

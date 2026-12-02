@@ -1,7 +1,10 @@
 from pathlib import Path
 import subprocess
 from ollama import ChatResponse, chat
-from prompts import SYSTEM, COMPACT_PROMPT
+try:
+    from ..prompts import SYSTEM, COMPACT_PROMPT
+except ImportError:
+    from prompts import SYSTEM, COMPACT_PROMPT
 
 
 BASE = Path("workspace").resolve()
@@ -9,7 +12,7 @@ BASE.mkdir(exist_ok=True)
 
 #========================= Checks if a path is inside the workspace =============================
 def safe_path(path: str) -> Path:
-  print(f"Resolving path: {path}")
+  # print(f"Resolving path: {path}")
   p = (BASE / path).resolve()
   if not p.is_relative_to(BASE):
     raise ValueError("Path is outside the workspace")
@@ -18,7 +21,7 @@ def safe_path(path: str) -> Path:
 
 #======================== Allows Model to Run Shell Commands in Workspace =============================
 def run_command(command: str) -> str:
-  print(f"Running command: {command}")
+  # print(f"Running command: {command}")
   r = subprocess.run(
       command,
       shell=True,
@@ -32,7 +35,7 @@ def run_command(command: str) -> str:
 
 #========================= Allows Model to Create Folders in Workspace =============================
 def create_folder(foldername: str) -> str:
-  print(f"Creating folder: {foldername}")
+  # print(f"Creating folder: {foldername}")
   p = safe_path(foldername)
   if p.exists():
     return f"{foldername} already exists. Nothing changed."
@@ -42,7 +45,7 @@ def create_folder(foldername: str) -> str:
 
 #========================= Allows Model to Write Files in Workspace =============================
 def write_to_file(path: str, content: str) -> str:
-  print(f"Writing to file: {path}")
+  # print(f"Writing to file: {path}")
   p = safe_path(path)
   p.parent.mkdir(parents=True, exist_ok=True)
   p.write_text(content, encoding="utf-8")
@@ -51,13 +54,13 @@ def write_to_file(path: str, content: str) -> str:
 
 #========================= Allows Model to Read Files in Workspace =============================
 def read_file(path: str) -> str:
-  print(f"Reading file: {path}")
+  # print(f"Reading file: {path}")
   return safe_path(path).read_text(encoding="utf-8")
 
 
 #========================= Allows Model to List Files in Workspace =============================
 def list_files(path: str = ".") -> str:
-  print(f"Listing files in: {path}")
+  # print(f"Listing files in: {path}")
   p = safe_path(path)
   items = [
       str(x.relative_to(BASE))
@@ -70,7 +73,7 @@ def list_files(path: str = ".") -> str:
 
 #========================= Allows Model to Ask Questions =============================
 def ask_question(question: str) -> str:
-  print(f"Asking question...")
+  # print(f"Asking question...")
   print(question)
   return input("\n>>>")
 
@@ -79,7 +82,7 @@ def ask_question(question: str) -> str:
 
 # ============================ Memory Compaction ===========================
 def compact_memory(messages: list) -> list:
-  print(f"Compacting memory with {len(messages)} messages")
+  # print(f"Compacting memory with {len(messages)} messages")
   if len(messages) <= 2:
       print("Nothing to compact yet")
       return messages
